@@ -9,7 +9,7 @@
 import profilePhoto from '../assets/abhinav-kp.png';
 import eda from '../assets/eda.png';
 import dev from '../assets/dev.png';
-import sound from '../assets/sound.png';
+import ai from '../assets/ai.svg';
 
 import { companyLogos } from './companyLogos';
 
@@ -43,7 +43,7 @@ export const aboutPage = {
   glance: {
     heading: 'At a glance',
     stats: [
-      { value: '2+', label: 'Years building' },
+      { value: '3+', label: 'Years building' },
       { value: '10+', label: 'Hackathons' },
       { value: '4', label: 'Disciplines' },
       { value: '1', label: 'Internships' },
@@ -64,7 +64,7 @@ export const aboutPage = {
         title: 'AI & Machine Learning',
         description:
           'Building intelligent models, leveraging data for predictive analytics, and deploying scalable AI solutions.',
-        logo: sound,
+        logo: ai,
         tools: ['Python', 'Google Gemini', 'NumPy'],
       },
       {

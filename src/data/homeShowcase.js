@@ -16,7 +16,10 @@ import mineguardThumb from '../assets/mineguard.png';
 import cashCopilotThumb from '../assets/cash-copilot.jpeg';
 import solvunoThumb from '../assets/solvuno.jpeg';
 import medosThumb from '../assets/medos.jpeg';
-import sihLogo from '../assets/sih-logo.png';
+import verafyThumb from '../assets/verafy.jpg';
+import manganeseThumb from '../assets/manganese-ai.svg';
+import satqueryThumb from '../assets/satquery.svg';
+import sihLogo from '../assets/sih-emblem.png';
 import { companyLogos } from './companyLogos';
 
 
@@ -29,7 +32,7 @@ export const careerTimeline = [
     subtitle: 'Junior Software Engineering Intern',
     bullets: ['Building the interoperability backbone for EV charging networks, enabling secure cross-operator authentication, session management, and financial settlement'],
 
-    period: 'May 2026 – Present',
+    period: 'June 2025 – Present',
     current: true,
   },
   {
@@ -45,6 +48,57 @@ export const careerTimeline = [
 
 // Featured work — selected projects list.
 export const featuredWork = [
+  {
+    id: 'verafy',
+    title: 'Verafy',
+    kind: 'FULL-STACK WEB',
+    summary: 'Automated insurance verification for dental practices.',
+    blurb:
+      'Verafy verifies patient insurance for dental practices through three channels: an electronic X12 270/271 check, an AI voice call to the payer, or an emailed hosted form. All three feed one validated pipeline, producing a plain-English coverage brief whose numbers are checked against the source data. Built by team MONARCH for DSOLVE 2026.',
+    tags: ['Go', 'React', 'TypeScript', 'PostgreSQL'],
+    period: '2026 Sept',
+    badge: 'SOFTWARE',
+    thumb: verafyThumb,
+    hasPlay: false,
+    cta: { label: 'View code', href: 'https://github.com/Abhinav-kp-dev/Verafy' },
+    actions: [
+      { label: 'View code', href: 'https://github.com/Abhinav-kp-dev/Verafy', primary: true },
+    ],
+  },
+  {
+    id: 'manganese-ai',
+    title: 'Manganese AI',
+    kind: 'AI / GEOSPATIAL',
+    summary: 'AI decision support for manganese mining.',
+    blurb:
+      'Manganese Horizon is a decision-support prototype for MOIL: where to drill next, whether next month\'s production target will be met, and what to do about it. Built for Smart India Hackathon 2026 (SIH26009). Forecasting and action planning are validated on synthetic production data.',
+    tags: ['Python', 'FastAPI', 'XGBoost', 'scikit-learn', 'React', 'Leaflet'],
+    period: '2026 Sept',
+    badge: 'SOFTWARE',
+    thumb: manganeseThumb,
+    hasPlay: false,
+    cta: { label: 'View code', href: 'https://github.com/Abhinav-kp-dev/manganese_ai' },
+    actions: [
+      { label: 'View code', href: 'https://github.com/Abhinav-kp-dev/manganese_ai', primary: true },
+    ],
+  },
+  {
+    id: 'satquery',
+    title: 'SatQuery AI',
+    kind: 'AI / REMOTE SENSING',
+    summary: 'Ask questions about satellite imagery in plain English.',
+    blurb:
+      'SatQuery AI is a vision-language assistant for remote-sensing imagery. Upload optical, SAR or before/after images and ask a question: deterministic tools measure the answer from the raw bands, and every number the model states is checked against those measurements. Built for SIH 2026 (SIH26167).',
+    tags: ['Python', 'FastAPI', 'Rasterio', 'scikit-image', 'React'],
+    period: '2026 Sept',
+    badge: 'SOFTWARE',
+    thumb: satqueryThumb,
+    hasPlay: false,
+    cta: { label: 'View code', href: 'https://github.com/Abhinav-kp-dev/satquery' },
+    actions: [
+      { label: 'View code', href: 'https://github.com/Abhinav-kp-dev/satquery', primary: true },
+    ],
+  },
   {
     id: 'mineguard',
     title: 'Mineguard',

@@ -3,7 +3,7 @@
 
 import eda from '../assets/eda.png';
 import dev from '../assets/dev.png';
-import sound from '../assets/sound.png';
+import ai from '../assets/ai.svg';
 import postgresql from '../assets/TechLogos/Postgresql.png';
 import css from '../assets/TechLogos/css.png';
 import html from '../assets/TechLogos/html.png';
@@ -59,7 +59,7 @@ export const whatIDo = {
   heading: 'What I Do',
   subtitle: 'Where intelligence meets engineering.',
   cards: [
-    { title: 'AI & Machine Learning', description: 'Building intelligent models, leveraging data for predictive analytics, and deploying scalable AI solutions.', logo: sound },
+    { title: 'AI & Machine Learning', description: 'Building intelligent models, leveraging data for predictive analytics, and deploying scalable AI solutions.', logo: ai },
     { title: 'Product Development', description: 'Guiding software products from ideation to launch, focusing on user-centric design and agile delivery.', logo: eda },
     { title: 'Software Engineering', description: 'End-to-end full-stack tools that ship.', logo: dev },
   ],

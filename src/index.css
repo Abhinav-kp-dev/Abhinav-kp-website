@@ -4,6 +4,21 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Pixelify Sans digits are hard to read (5 looks like S, 2 like 8, 7 like 1).
+   This face covers only 0-9 and sits first in the font stacks, so numbers use
+   the Minecraft pixel font while letters stay in Pixelify Sans. */
+@font-face {
+  font-family: 'Pixel Digits';
+  src: url('./assets/fonts/MinecraftRegular-Bmg3.otf') format('opentype');
+  unicode-range: U+0030-0039;
+  font-display: swap;
+}
+
+/* The pixel font's "fi" ligature reads as "A" ("find" looks like "And"). */
+body {
+  font-variant-ligatures: none;
+}
+
 /* Reusable text shadow used across nearly every white-on-image text element.
    Replaces the inline style={{ textShadow: '...' }} that was repeated ~30x. */
 @layer utilities {
@@ -417,7 +432,7 @@ Pixel boxes
   height: 44px;
   display: grid;
   place-items: center;
-  font-family: 'Pixelify Sans', system-ui, sans-serif;
+  font-family: 'Pixel Digits', 'Pixelify Sans', system-ui, sans-serif;
   font-size: 22px;
   line-height: 1;
   color: #7de7eb;
@@ -463,7 +478,7 @@ Pixel boxes
   display: flex;
   flex-direction: column;
   gap: 14px;
-  font-family: 'Pixelify Sans', system-ui, sans-serif;
+  font-family: 'Pixel Digits', 'Pixelify Sans', system-ui, sans-serif;
 }
 
 .pause-title {
@@ -498,7 +513,7 @@ Pixel boxes
   width: 100%;
   min-height: 60px;
   padding: 0 18px;
-  font-family: 'Pixelify Sans', system-ui, sans-serif;
+  font-family: 'Pixel Digits', 'Pixelify Sans', system-ui, sans-serif;
   font-size: 24px;
   letter-spacing: 1px;
   text-align: left;

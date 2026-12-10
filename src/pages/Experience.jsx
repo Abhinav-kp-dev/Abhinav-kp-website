@@ -2,11 +2,11 @@ import { motion } from 'framer-motion';
 import { careerTimeline, featuredWork } from '../data/homeShowcase';
 import { pageFade } from '../utils/motion';
 import Bullet from '../components/Bullet';
+import ProjectShowcase from '../components/ProjectShowcase';
 
 // The Experience page is one transparent panel — a page header, the Work
 // Experience timeline (one card per role, hung off a connecting line), and
-// Projects as a grid of compact cards (preview on top, copy + a single link
-// below). Both lists read the shared, hand-tuned copy in
+// Projects as a level-select showcase (see ProjectShowcase). Both lists read the shared, hand-tuned copy in
 // src/data/homeShowcase.js. The panel itself has no fill, so whatever page
 // background is set per-route in siteConfig shows straight through; only the
 // inner cards are dark (and kept mostly opaque) so their text stays legible
@@ -16,9 +16,6 @@ import Bullet from '../components/Bullet';
 const CARD = 'rounded-2xl border border-white/10 bg-[#0b0f1f]/80';
 const CHIP =
   'rounded-full border border-[#5ce1e6]/30 bg-[#5ce1e6]/10 px-2.5 py-0.5 font-source-code-pro text-xs text-[#7de7eb]';
-
-// Glyph shown in a project's corner badge, keyed by badge label.
-const BADGE_GLYPH = { DEMO: '▶', RESEARCH: '✦', AUDIO: '♪', LIVE: '●' };
 
 // Faint, static night-sky accents — evokes the pixel sky without any extra
 // motion. Purely decorative.
@@ -186,92 +183,14 @@ const Experience = () => (
           ))}
         </div>
 
-        {/* Projects — wide showcase bands (preview + paragraph + links) */}
+        {/* Projects — game-style level select */}
         <SectionHeader
           icon={DIAMOND_GLYPH}
           title="Projects"
           count={`${featuredWork.length} ${featuredWork.length === 1 ? 'BUILD' : 'BUILDS'}`}
           className="mb-5 mt-12"
         />
-        {/* group/builds + per-item opacity = "spotlight": hovering one project
-            dims the rest, the hovered one stays full opacity. */}
-        <div className="group/builds space-y-4">
-          {featuredWork.map((p) => (
-            <article
-              key={p.id}
-              className={`overflow-hidden ${CARD} transition-all duration-200 hover:border-[#5ce1e6]/40 group-hover/builds:opacity-40 hover:!opacity-100`}
-            >
-              <div className="flex flex-col md:flex-row">
-                {/* Preview (left) */}
-                <div className="relative md:w-2/5 lg:w-[42%]">
-                  <div className="h-48 w-full overflow-hidden md:h-full md:min-h-[228px]">
-                    <img
-                      src={p.thumb}
-                      alt={`${p.title} preview`}
-                      loading="lazy"
-                      decoding="async"
-                      className="h-full w-full object-cover"
-                    />
-                  </div>
-                  {p.badge && (
-                    <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-md border border-white/10 bg-black/55 px-2.5 py-1 font-source-code-pro text-[11px] font-bold uppercase tracking-[0.15em] text-[#5ce1e6] backdrop-blur-sm">
-                      <span aria-hidden="true">{BADGE_GLYPH[p.badge] ?? '•'}</span>
-                      {p.badge}
-                    </span>
-                  )}
-                </div>
-
-                {/* Content (right) */}
-                <div className="flex min-w-0 flex-1 flex-col p-5 sm:p-6">
-                  <div className="flex items-start justify-between gap-3">
-                    <p className="font-source-code-pro text-xs font-bold uppercase tracking-[0.18em] text-[#5ce1e6]">
-                      {p.kind}
-                    </p>
-                    <span className="flex-none whitespace-nowrap font-source-code-pro text-xs text-white/45 sm:text-sm">
-                      {p.period}
-                    </span>
-                  </div>
-
-                  <h3 className="mt-1 text-2xl font-bold leading-tight text-white pixel-shadow sm:text-3xl">
-                    {p.title}
-                  </h3>
-
-                  <p className="mt-2 font-source-code-pro text-sm leading-relaxed text-white/70 sm:text-[15px]">
-                    {p.blurb ?? p.summary}
-                  </p>
-
-                  <div className="mt-3 flex flex-wrap gap-1.5">
-                    {p.tags.map((t) => (
-                      <span key={t} className={CHIP}>
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-
-                  {p.actions?.length > 0 && (
-                    <div className="mt-4 flex flex-wrap gap-2 pt-1">
-                      {p.actions.map((a) => (
-                        <a
-                          key={a.label}
-                          href={a.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className={
-                            a.primary
-                              ? 'inline-flex items-center gap-1 rounded-lg bg-blue-gradient px-4 py-2 font-source-code-pro text-sm font-semibold text-black transition-transform duration-200 hover:scale-[1.03]'
-                              : 'inline-flex items-center gap-1 rounded-lg border border-[#5ce1e6]/40 px-4 py-2 font-source-code-pro text-sm font-semibold text-[#5ce1e6] transition-colors duration-200 hover:border-[#5ce1e6] hover:bg-[#5ce1e6]/10'
-                          }
-                        >
-                          {a.label} <span aria-hidden="true">↗</span>
-                        </a>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
+        <ProjectShowcase projects={featuredWork} />
       </div>
     </section>
   </motion.div>

@@ -11,7 +11,7 @@ export default {
         dimBlue: "rgba(9, 151, 124, 0.1)",
       },
       fontFamily: {
-        sans: ['Pixelify Sans', 'monospace'],
+        sans: ['"Pixel Digits"', '"Pixelify Sans"', 'monospace'],
       },
     },
     screens: {
