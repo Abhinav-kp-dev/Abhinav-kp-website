@@ -17,7 +17,7 @@ import cashCopilotThumb from '../assets/cash-copilot.jpeg';
 import solvunoThumb from '../assets/solvuno.jpeg';
 import medosThumb from '../assets/medos.jpeg';
 import verafyThumb from '../assets/verafy.jpg';
-import manganeseThumb from '../assets/manganese-ai.svg';
+import manganeseThumb from '../assets/manganese-ai.jpg';
 import satqueryThumb from '../assets/satquery.svg';
 import sihLogo from '../assets/sih-emblem.png';
 import { companyLogos } from './companyLogos';
